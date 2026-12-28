@@ -210,7 +210,7 @@ Record explicitly which items were read under these rules.
 | Abaluck et al. 2022, Bangladesh | 69 | Citable with stated limits | The ceiling for a field RCT is set by measurement, missingness, and external validity |
 | Jeong et al. 2022, antigen-test isolation | 60 | Caution | The qualitative finding is citable for policy; the specific number of days is not, without recalibration |
 | Kayano et al. 2023, counterfactual reproduction number | 36 | Do not cite | A model counterfactual that triggers the identification gate |
-| Hirokawa et al. 2023, Yamanashi Green Zone certification | 35 | Do not cite | Recalculable but not identified still fails. Independent double-scoring differed by 3 points |
+| Hirokawa et al. 2023, Yamanashi Green Zone certification | 37 | Do not cite | Recalculable but not identified still fails. Independent double-scoring differed by 3 points |
 
 Note: The scores above are the v0.1 measured scores. After re-scoring under
 v0.2 and completing the item-8c forensics, the final totals are RECOVERY 82,
