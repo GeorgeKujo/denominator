@@ -53,7 +53,7 @@ footer a{color:var(--gold-pale);text-decoration:none}
 <div class="card">
 <label for="doi" id="doilabel">論文のDOI</label>
 <div class="row">
-<input id="doi" placeholder="10.1038/s41598-023-34498-w">
+<input id="doi" placeholder="10.1038/s41598-023-34498-w / paper title">
 <button class="primary" id="go">監査プロンプトを作る</button>
 </div>
 <div id="meta"></div>
@@ -96,6 +96,17 @@ async function build(){
   if(!doi)return;
   $('meta').textContent=T[lang].fetching;
   let title='',abs='';
+  if(!/^10\.\d{4,9}\//.test(doi)){
+    try{
+      const r=await fetch('https://api.crossref.org/works?rows=5&select=DOI,title,author,published&query.bibliographic='+encodeURIComponent(doi));
+      const items=(await r.json()).message.items||[];
+      if(items.length){
+        $('meta').innerHTML=items.map((it,i)=>'<div><a href="#" data-doi="'+it.DOI+'"><b>'+((it.title||[])[0]||it.DOI)+'</b></a><br><small>'+it.DOI+'</small></div>').join('');
+        document.querySelectorAll('#meta a').forEach(a=>a.onclick=e=>{e.preventDefault();$('doi').value=a.dataset.doi;build();});
+        return;
+      }
+    }catch(e){}
+  }
   try{
     const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));
     const d=(await r.json()).message;
