@@ -31,6 +31,42 @@ policy decision. You are not detecting fraud.
 8. Output: total or provisional range, band, gate status, citable claims,
    non-citable claims, and a PubPeer comment draft if a gate is hit.
 
+## Mandatory tests (do not skip; mark U only with the reason)
+
+Before scoring item 4, run or explicitly attempt each test that applies:
+
+1. **Placebo / alternative-specification test.** Replace the treatment
+   variable with something that cannot be the cause (elapsed time, a
+   pre-period pseudo-intervention, an unrelated outcome). If the headline
+   effect survives the replacement at similar size, identification fails:
+   item 4 ≤ 2 and the gate fires. Example: cumulative certified shops
+   replaced by elapsed weeks still gave a 45.8% reduction.
+2. **Denominator recalculation.** Recompute every headline percentage
+   from its numerator and denominator; state both numbers. If either is
+   a model output rather than a count, say so.
+3. **Comparator audit.** Name the comparator, why it is comparable, and
+   what simultaneous interventions it does not absorb.
+4. **Chain check.** For each hop (paper → press release → media →
+   policy) quote the claim verbatim or mark U. Never attribute inflation
+   to a hop you did not read.
+
+## Output contract
+
+End with exactly this block, filled in. No score without it.
+
+```
+Total / provisional range:
+Band:
+Gate: none / item N (reason)
+Citable:
+Non-citable:
+U items and what would resolve them:
+```
+
+Self-check before finishing: every item has an evidence anchor or U;
+each flaw charged once; strongest defence and criticism present;
+no fraud allegation; score never stands alone.
+
 ## Hard rules
 
 - Never allege fraud or misconduct from a score or a flag.
