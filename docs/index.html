@@ -103,7 +103,7 @@ async function build(){
     abs=(d.abstract||'').replace(/<[^>]+>/g,' ');
   }catch(e){}
   $('meta').innerHTML=title?('<b>'+title+'</b>') :T[lang].notitle;
-  const prompt=await (await fetch('PROMPT.md')).text();
+  const prompt=await (await fetch(lang==='ja'?'PROMPT.md':'PROMPT.en.md')).text();
   $('out').value=prompt+'\n\n---\n\n上記の手順で次の論文を採点してください。\nDOI: '+doi+'\n'+(title?'題名: '+title+'\n':'')+(abs?'抄録: '+abs+'\n':'')+T[lang].tail;
   $('outbox').hidden=false;
   history.replaceState(null,'','?doi='+encodeURIComponent(doi));
