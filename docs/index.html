@@ -3,30 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>denominator — 政策援用監査</title>
+<meta name="theme-color" content="#07111f">
+<title>denominator — 政策援用監査 | George Kujo</title>
+<meta name="description" content="見出しの数字を政策判断の根拠に引用してよいか。10項目100点の政策援用監査ルーブリック。DOIを入れると監査プロンプトが組み上がります。">
+<link rel="icon" href="https://georgekujo.com/assets/emblem.jpg" type="image/jpeg">
 <style>
-body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.7}
-input{width:70%;padding:.5rem;font-size:1rem}
-button{padding:.5rem 1rem;font-size:1rem;cursor:pointer}
-textarea{width:100%;height:220px}
-.box{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0}
-small{color:#555}
+:root{--navy-950:#030914;--navy-900:#07111f;--navy-800:#0d1d31;--gold:#c7a25e;--gold-pale:#ead7aa;--paper:#f6f2e9;--paper-deep:#e9e0d0;--ink:#121820;--ink-soft:#49535e;--line:#12182024;--line-gold:#c7a25e5c;--serif:Georgia,"Times New Roman","Noto Serif JP",serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Yu Gothic",sans-serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);margin:0;line-height:1.72}
+header{background:var(--navy-900);color:#fff}
+.nav{width:min(1180px,calc(100% - 48px));margin-inline:auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-gold);object-fit:cover}
+.nav a.gh{color:var(--gold-pale);border:1px solid #ead7aa8c;border-radius:999px;padding:7px 12px;font-size:.8rem;text-decoration:none}
+main{width:min(820px,calc(100% - 48px));margin-inline:auto;padding:72px 0 96px}
+.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px;font-size:.76rem;font-weight:800}
+h1{font:500 clamp(2.6rem,6vw,4.6rem)/1.05 var(--serif);letter-spacing:-.035em;margin:0 0 20px}
+.lede{color:var(--ink-soft);font-size:1.05rem;max-width:700px}
+.rule{border:0;border-top:1px solid var(--line-gold);margin:40px 0}
+.card{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:28px;margin:24px 0}
+label{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap}
+input{flex:1;min-width:260px;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:6px;background:#fff;font-family:var(--sans)}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+button{border:1px solid transparent;border-radius:6px;min-height:48px;padding:0 19px;font-weight:750;cursor:pointer;font-family:var(--sans)}
+.primary{background:var(--gold);color:var(--navy-900)}
+.dark{background:var(--navy-900);color:#fff}
+#meta{margin-top:16px;color:var(--ink-soft)}
+#meta b{color:var(--ink);font-family:var(--serif);font-size:1.05rem}
+textarea{width:100%;height:200px;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:6px;font-family:ui-monospace,monospace;font-size:.8rem;background:#fff}
+small{color:var(--ink-soft)}
+ol{padding-left:1.4em;color:var(--ink-soft)}
+ol b{color:var(--ink)}
+footer{background:var(--navy-950);color:#ffffffad;padding:36px 0;font-size:.85rem}
+footer .inner{width:min(1180px,calc(100% - 48px));margin-inline:auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--gold-pale);text-decoration:none}
 </style>
 </head>
 <body>
+<header><div class="nav">
+<a class="brand" href="https://georgekujo.com/"><img src="https://georgekujo.com/assets/emblem.jpg" alt="">George Kujo</a>
+<a class="gh" href="https://github.com/GeorgeKujo/denominator">GitHub</a>
+</div></header>
+<main>
+<p class="eyebrow">Policy-reuse audit</p>
 <h1>denominator</h1>
-<p>見出しの数字を政策判断の根拠に引用してよいか。DOIを入れると、監査プロンプトが自動で組み上がります。あとはコピーしてAIに貼るだけです。</p>
-<div class="box">
-<input id="doi" placeholder="DOI 例: 10.1038/s41598-023-34498-w">
-<button id="go">監査プロンプトを作る</button>
+<p class="lede">見出しの数字を、政策判断の根拠に引用してよいか。定義と分母、比較相手の成り立ち、そして論文→プレスリリース→報道→政策の途中で主張が膨らんでいないかを、10項目100点で採点する物差しです。</p>
+<hr class="rule">
+<div class="card">
+<label for="doi">論文のDOI</label>
+<div class="row">
+<input id="doi" placeholder="10.1038/s41598-023-34498-w">
+<button class="primary" id="go">監査プロンプトを作る</button>
+</div>
 <div id="meta"></div>
 </div>
-<div class="box" id="outbox" hidden>
-<button id="copy">プロンプトをコピー</button>
-<small>ChatGPT / Claude / Copilot / Gemini に貼ってください。手順全文入りなので、AIがGitHubを読めなくても動きます。</small>
+<div class="card" id="outbox" hidden>
+<button class="dark" id="copy">プロンプトをコピー</button>
+<small>　ChatGPT / Claude / Copilot / Gemini に貼ってください。手順全文入りなので、AIがGitHubを読めなくても動きます。</small>
 <textarea id="out" readonly></textarea>
 </div>
-<p><small>物差し本体: <a href="https://github.com/GeorgeKujo/denominator">github.com/GeorgeKujo/denominator</a> ／ 不正の断定はしません。点数だけの流通は禁止です。</small></p>
+<ol>
+<li><b>DOIを入れる。</b>題名と抄録を自動で取得します。</li>
+<li><b>コピーしてAIに貼る。</b>採点手順の全文が入っています。</li>
+<li><b>判定と引用可否を受け取る。</b>点数だけの流通は禁止です。</li>
+</ol>
+<p><small>不正・捏造の断定はしません。物差し本体・較正20件・実例は <a href="https://github.com/GeorgeKujo/denominator">github.com/GeorgeKujo/denominator</a> にあります。コードMIT、文書CC BY 4.0。</small></p>
+</main>
+<footer><div class="inner">
+<span>George Kujo — Independent Researcher</span>
+<span><a href="https://georgekujo.com/">georgekujo.com</a> ／ <a href="https://github.com/GeorgeKujo/denominator">denominator</a></span>
+</div></footer>
 <script>
 const $=id=>document.getElementById(id);
 async function build(){
