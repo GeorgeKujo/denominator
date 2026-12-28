@@ -1,0 +1,12 @@
+denominator — policy-reuse audit rubric and protocol
+Copyright (c) 2026 George Kujo
+
+Licensing:
+- Code (checks/): MIT License. See LICENSE-MIT.
+- Documentation, rubric, protocol, examples, and calibration data
+  (README*, rubric/, protocol/, examples/, calibration/):
+  Creative Commons Attribution 4.0 International (CC BY 4.0).
+  See LICENSE-CC-BY-4.0.
+
+Suggested attribution: George Kujo, "denominator: a policy-reuse audit
+rubric", https://github.com/GeorgeKujo/denominator
